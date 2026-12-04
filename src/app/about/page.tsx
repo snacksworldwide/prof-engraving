@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Phone, ShieldCheck, Sparkles, Timer, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ScrollReveal } from "@/components/scroll-reveal";
+import { AboutStats } from "@/components/about-stats";
 import { business } from "@/lib/site-data";
 
 export const metadata: Metadata = {
@@ -49,7 +51,11 @@ export default function AboutPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="grid gap-5 sm:grid-cols-2">
+        <ScrollReveal>
+          <AboutStats />
+        </ScrollReveal>
+
+        <ScrollReveal delay={100} className="mt-10 grid gap-5 sm:grid-cols-2">
           {values.map(({ icon: Icon, title, body }) => (
             <div
               key={title}
@@ -66,9 +72,12 @@ export default function AboutPage() {
               </div>
             </div>
           ))}
-        </div>
+        </ScrollReveal>
 
-        <div className="mt-14 flex flex-col items-start gap-6 rounded-2xl bg-primary px-6 py-10 text-primary-foreground sm:px-10 md:flex-row md:items-center md:justify-between">
+        <ScrollReveal
+          delay={150}
+          className="mt-14 flex flex-col items-start gap-6 rounded-2xl bg-primary px-6 py-10 text-primary-foreground sm:px-10 md:flex-row md:items-center md:justify-between"
+        >
           <div>
             <h2 className="font-heading text-2xl font-bold">
               Come see us in Opa-locka
@@ -83,7 +92,7 @@ export default function AboutPage() {
               {business.phone}
             </a>
           </Button>
-        </div>
+        </ScrollReveal>
       </section>
     </div>
   );

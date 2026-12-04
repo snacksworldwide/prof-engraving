@@ -16,7 +16,23 @@ export const business = {
     line2: "Opa-locka, FL 33054",
     full: "14124 NW 27th Ave, Opa-locka, FL 33054",
   },
+  googleRating: 4.8,
+  googleReviewCount: 21,
+  googleReviewsUrl:
+    "https://www.google.com/maps/place/Professional+Engraving+%26+Trophy/@25.9030921,-80.2466971,965m/data=!3m2!1e3!4b1!4m6!3m5!1s0x88d9b1dd4bd60e93:0x950302a60c276310!8m2!3d25.9030873!4d-80.2441222!16s%2Fg%2F1v2gfkjc?entry=ttu",
 };
+
+export const categoryTags = [
+  { slug: "sports", label: "Sports & Leagues" },
+  { slug: "school-youth", label: "School & Youth" },
+  { slug: "corporate", label: "Corporate & Office" },
+  { slug: "pageant-celebration", label: "Pageant & Celebration" },
+  { slug: "weddings-milestones", label: "Weddings & Milestones" },
+  { slug: "everyday-gifts", label: "Office & Everyday Gifts" },
+  { slug: "prestige", label: "Prestige & Fine Awards" },
+] as const;
+
+export type CategoryTagSlug = (typeof categoryTags)[number]["slug"];
 
 export type Category = {
   slug: string;
@@ -24,6 +40,7 @@ export type Category = {
   short: string;
   description: string;
   highlights: string[];
+  tags: CategoryTagSlug[];
 };
 
 export const categories: Category[] = [
@@ -39,6 +56,7 @@ export const categories: Category[] = [
       "Custom column heights and figure toppers",
       "Fast turnaround for league and tournament deadlines",
     ],
+    tags: ["sports", "school-youth", "corporate"],
   },
   {
     slug: "plaques",
@@ -52,6 +70,7 @@ export const categories: Category[] = [
       "Brass, silver, and gold-tone plates",
       "Employee recognition and retirement plaques",
     ],
+    tags: ["corporate", "weddings-milestones"],
   },
   {
     slug: "medals",
@@ -65,6 +84,7 @@ export const categories: Category[] = [
       "Matching neck ribbons in any color",
       "Participation and placement sets",
     ],
+    tags: ["sports", "school-youth"],
   },
   {
     slug: "clocks",
@@ -78,6 +98,7 @@ export const categories: Category[] = [
       "Engraved brass plates with name and date",
       "Popular for retirement and anniversary gifts",
     ],
+    tags: ["corporate", "weddings-milestones", "everyday-gifts"],
   },
   {
     slug: "tiaras",
@@ -91,6 +112,7 @@ export const categories: Category[] = [
       "Matching sashes available",
       "Special orders welcome",
     ],
+    tags: ["pageant-celebration"],
   },
   {
     slug: "ribbons",
@@ -104,6 +126,7 @@ export const categories: Category[] = [
       "Custom event and sponsor text",
       "Bulk pricing for schools and fairs",
     ],
+    tags: ["sports", "school-youth"],
   },
   {
     slug: "pens",
@@ -117,6 +140,7 @@ export const categories: Category[] = [
       "Gift box options available",
       "Great for closings, graduations, and promotions",
     ],
+    tags: ["corporate", "everyday-gifts"],
   },
   {
     slug: "gifts",
@@ -130,6 +154,7 @@ export const categories: Category[] = [
       "Corporate gift programs",
       "Ask us about custom requests",
     ],
+    tags: ["everyday-gifts", "weddings-milestones", "corporate"],
   },
   {
     slug: "desk-sets",
@@ -143,6 +168,7 @@ export const categories: Category[] = [
       "Marble and wood-base styles",
       "Popular for new-office and promotion gifts",
     ],
+    tags: ["corporate", "everyday-gifts"],
   },
   {
     slug: "crystal-and-fine-awards",
@@ -156,19 +182,111 @@ export const categories: Category[] = [
       "Gala and lifetime-achievement pieces",
       "Gift boxes included",
     ],
+    tags: ["prestige", "corporate", "weddings-milestones"],
   },
 ];
 
-export const navCategories = categories.filter((c) =>
-  [
-    "trophies",
-    "plaques",
-    "medals",
-    "clocks",
-    "tiaras",
-    "ribbons",
-    "pens",
-    "gifts",
-    "desk-sets",
-  ].includes(c.slug),
-);
+export const navCategories = categories;
+
+export type Testimonial = {
+  id: string;
+  name: string;
+  context?: string;
+  relativeTime: string;
+  rating: number;
+  quote: string;
+  truncated?: boolean;
+};
+
+export const testimonials: Testimonial[] = [
+  {
+    id: "avp",
+    name: "AVP",
+    context: "Local Guide · 472 reviews · 49 photos",
+    relativeTime: "6 years ago",
+    rating: 5,
+    quote:
+      "Great Job and Quick! Called in on Monday Morning, he right away picked up, showed him over email what I needed and in 48 hours I had my 12 Cheese Slates Engraved. Very nice guy, Good Pricing and fast!",
+  },
+  {
+    id: "tamikia-jones",
+    name: "Tamikia Jones",
+    context: "Local Guide · 69 reviews · 58 photos",
+    relativeTime: "7 years ago",
+    rating: 5,
+    quote:
+      "OMG very fast and did the job in 1 day. I was impressed with Claudio professional and friendly hospitality.",
+  },
+  {
+    id: "paulette-philippe",
+    name: "Paulette Philippe",
+    context: "Local Guide · 97 reviews · 142 photos",
+    relativeTime: "7 years ago",
+    rating: 5,
+    quote:
+      "I placed an online order on Thurs and it was ready the same day! Claudio is excellent, proficient, and wonderful to work with.",
+  },
+  {
+    id: "kimberly-holmes",
+    name: "Kimberly Holmes",
+    context: "5 reviews",
+    relativeTime: "a year ago",
+    rating: 5,
+    quote:
+      "I didn't get any work done today but customer service was excellent. Honest, respectful and fair.",
+  },
+  {
+    id: "michelle-zuvic",
+    name: "Michelle Zuvic",
+    context: "Local Guide · 16 reviews · 5 photos",
+    relativeTime: "4 years ago",
+    rating: 5,
+    quote:
+      "Great job, quality and costumer service. I called in a hurry and Mr. Claudio attended me very well, he immediately understood what I was needing and was ready in a couple of hours.",
+  },
+  {
+    id: "margareth-reed",
+    name: "Dr. Margareth Reed",
+    context: "Local Guide · 8 reviews · 30 photos",
+    relativeTime: "2 years ago",
+    rating: 5,
+    quote:
+      "This place has been my go to for all my Awards and Plaques for my events since 2015. This year for our 8th Annual Vision Board Brunch Party with The Women Breathe Again Holistic Center, I had four Awards made. The Resilient Women Award…",
+    truncated: true,
+  },
+  {
+    id: "kareem-scott",
+    name: "Kareem Scott",
+    context: "Local Guide · 37 reviews · 4 photos",
+    relativeTime: "8 years ago",
+    rating: 5,
+    quote:
+      "I was in town and needed a plaque for a family reunion that was 2 weeks away. The difficult thing for me was I was in town for one day and didn't have the wording together. A few days later I called from my home state and we communicated…",
+    truncated: true,
+  },
+  {
+    id: "jose-eduardo-triana",
+    name: "Jose Eduardo Triana",
+    context: "11 reviews",
+    relativeTime: "8 months ago",
+    rating: 5,
+    quote: "Extremely professional. 100% recommended.",
+  },
+  {
+    id: "gas-nmyveins",
+    name: "Gas Nmyveins",
+    context: "Local Guide · 20 reviews",
+    relativeTime: "9 years ago",
+    rating: 5,
+    quote:
+      "This is a great place to do business! The manager, Claudio, is very friendly and really cares about taking care of his customers.",
+  },
+  {
+    id: "pushkar-singh",
+    name: "Pushkar M. Singh, Esq.",
+    context: "Local Guide · 262 reviews · 465 photos",
+    relativeTime: "8 years ago",
+    rating: 5,
+    quote: "5 STAR SERVICE and GREAT PRICES",
+  },
+];

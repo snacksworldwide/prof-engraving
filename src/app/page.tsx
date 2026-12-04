@@ -1,15 +1,14 @@
 import Link from "next/link";
-import { ArrowRight, Phone, ShieldCheck, Sparkles, Timer } from "lucide-react";
+import { ArrowRight, Phone, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { business, categories } from "@/lib/site-data";
-import { categoryIcons } from "@/lib/category-icons";
+import { Card, CardContent } from "@/components/ui/card";
+import { ScrollReveal } from "@/components/scroll-reveal";
+import { TrustStrip } from "@/components/trust-strip";
+import { FindYourAwardQuiz } from "@/components/find-your-award-quiz";
+import { CategoryExplorer } from "@/components/category-explorer";
+import { TestimonialsSection } from "@/components/testimonials-section";
+import { TrophyViewer3D } from "@/components/trophy-viewer-3d";
+import { business } from "@/lib/site-data";
 
 export default function Home() {
   return (
@@ -52,38 +51,41 @@ export default function Home() {
 
       {/* Trust strip */}
       <section className="border-b border-border bg-secondary/40">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 py-8 sm:grid-cols-3 sm:px-6">
-          <div className="flex items-center gap-3">
-            <ShieldCheck className="h-8 w-8 text-accent" />
-            <div>
-              <p className="font-semibold text-primary">60+ Years in Business</p>
-              <p className="text-sm text-muted-foreground">
-                Trusted by South Florida since {business.since}
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <Timer className="h-8 w-8 text-accent" />
-            <div>
-              <p className="font-semibold text-primary">Fast Turnaround</p>
-              <p className="text-sm text-muted-foreground">
-                Rush orders for league &amp; event deadlines
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <Sparkles className="h-8 w-8 text-accent" />
-            <div>
-              <p className="font-semibold text-primary">Fully Customized</p>
-              <p className="text-sm text-muted-foreground">
-                Every piece engraved to your specification
-              </p>
-            </div>
-          </div>
-        </div>
+        <TrustStrip />
       </section>
 
-      {/* Category grid */}
+      {/* 3D trophy viewer */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <ScrollReveal className="grid gap-8 md:grid-cols-[1fr_1.1fr] md:items-center">
+          <div>
+            <span className="text-sm font-semibold uppercase tracking-wide text-accent">
+              See It In 3D
+            </span>
+            <h2 className="font-heading mt-2 text-3xl font-bold text-primary sm:text-4xl">
+              Get a real sense of scale before you call
+            </h2>
+            <p className="mt-4 text-muted-foreground">
+              Drag to spin it around, scroll to zoom in on the detail &mdash;
+              this sample trophy is shown life-size so you can judge how it
+              would feel on a shelf or podium.
+            </p>
+            <p className="mt-3 text-xs text-muted-foreground">
+              Sample model shown for scale &amp; style &mdash; your piece is
+              custom-built to your event.
+            </p>
+          </div>
+          <TrophyViewer3D />
+        </ScrollReveal>
+      </section>
+
+      {/* Find Your Award quiz */}
+      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+        <ScrollReveal>
+          <FindYourAwardQuiz />
+        </ScrollReveal>
+      </section>
+
+      {/* Category explorer */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="mb-10 flex flex-col gap-2">
           <span className="text-sm font-semibold uppercase tracking-wide text-accent">
@@ -93,37 +95,21 @@ export default function Home() {
             One shop for every award, every occasion
           </h2>
         </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((cat) => {
-            const Icon = categoryIcons[cat.slug];
-            return (
-              <Link key={cat.slug} href={`/catalog/${cat.slug}`}>
-                <Card className="h-full transition-colors hover:border-accent/60 hover:shadow-md">
-                  <CardHeader>
-                    <span className="mb-2 flex h-11 w-11 items-center justify-center rounded-lg bg-primary text-accent">
-                      {Icon ? <Icon className="h-5.5 w-5.5" /> : null}
-                    </span>
-                    <CardTitle className="font-heading text-xl text-primary">
-                      {cat.name}
-                    </CardTitle>
-                    <CardDescription>{cat.short}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent">
-                      View {cat.name}
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </span>
-                  </CardContent>
-                </Card>
-              </Link>
-            );
-          })}
+        <CategoryExplorer variant="compact" />
+      </section>
+
+      {/* Testimonials */}
+      <section className="border-t border-border bg-secondary/40 py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <ScrollReveal>
+            <TestimonialsSection />
+          </ScrollReveal>
         </div>
       </section>
 
       {/* About strip */}
       <section className="border-t border-border bg-secondary/40">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:items-center">
+        <ScrollReveal className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:items-center">
           <div>
             <span className="text-sm font-semibold uppercase tracking-wide text-accent">
               Our Story
@@ -156,12 +142,12 @@ export default function Home() {
               </p>
             </CardContent>
           </Card>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="flex flex-col items-start gap-6 rounded-2xl bg-primary px-6 py-12 text-primary-foreground sm:px-12 md:flex-row md:items-center md:justify-between">
+        <ScrollReveal className="flex flex-col items-start gap-6 rounded-2xl bg-primary px-6 py-12 text-primary-foreground sm:px-12 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="font-heading text-2xl font-bold sm:text-3xl">
               Ready to order? Call now for prices &amp; availability.
@@ -187,7 +173,7 @@ export default function Home() {
               <Link href="/contact">Get Directions</Link>
             </Button>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </div>
   );
