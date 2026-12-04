@@ -23,7 +23,7 @@ export default function Home() {
         <div className="relative mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-20 sm:px-6 sm:py-28">
           <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-medium uppercase tracking-wide text-accent">
             <Sparkles className="h-3.5 w-3.5" />
-            Est. {business.since} &middot; North Miami, FL
+            Est. {business.since} &middot; Opa-locka, FL
           </span>
           <h1 className="font-heading max-w-2xl text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">
             Trophies &amp; engraved awards, built for the moment you win.
@@ -129,7 +129,7 @@ export default function Home() {
               Our Story
             </span>
             <h2 className="font-heading mt-2 text-3xl font-bold text-primary sm:text-4xl">
-              A North Miami tradition since {business.since}
+              An Opa-locka tradition since {business.since}
             </h2>
             <p className="mt-4 text-muted-foreground">
               {business.name} has engraved the awards behind South
@@ -167,7 +167,7 @@ export default function Home() {
               Ready to order? Call now for prices &amp; availability.
             </h2>
             <p className="mt-2 text-primary-foreground/75">
-              Visit our North Miami showroom or give us a call &mdash;
+              Visit our Opa-locka showroom or give us a call &mdash;
               we&rsquo;ll help you pick the right award for your event.
             </p>
           </div>

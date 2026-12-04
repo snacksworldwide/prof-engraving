@@ -5,7 +5,7 @@ import { business } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `${business.name} has engraved trophies, plaques, and awards in North Miami, FL since ${business.since}.`,
+  description: `${business.name} has engraved trophies, plaques, and awards in Opa-locka, FL since ${business.since}.`,
 };
 
 const values = [
@@ -40,7 +40,7 @@ export default function AboutPage() {
             {business.tagline}
           </h1>
           <p className="mt-3 max-w-2xl text-primary-foreground/80">
-            {business.name} has been North Miami&rsquo;s trophy and
+            {business.name} has been Opa-locka&rsquo;s trophy and
             engraving shop since {business.since} &mdash; outfitting
             championships, corporate galas, and family celebrations across
             South Florida for more than {business.yearsInBusiness} years.
@@ -71,7 +71,7 @@ export default function AboutPage() {
         <div className="mt-14 flex flex-col items-start gap-6 rounded-2xl bg-primary px-6 py-10 text-primary-foreground sm:px-10 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="font-heading text-2xl font-bold">
-              Come see us in North Miami
+              Come see us in Opa-locka
             </h2>
             <p className="mt-2 text-primary-foreground/75">
               {business.address.line1}, {business.address.line2}

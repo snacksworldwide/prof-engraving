@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: `%s | ${business.shortName}`,
   },
   description:
-    "Custom trophies, plaques, medals, and engraved awards in North Miami, FL. Serving corporate and sports events since 1964.",
+    "Custom trophies, plaques, medals, and engraved awards in Opa-locka, FL. Serving corporate and sports events since 1964.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

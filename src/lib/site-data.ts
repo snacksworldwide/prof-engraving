@@ -12,9 +12,9 @@ export const business = {
   fax: "(305) 953-4196",
   email: "admin@professionalengraving.com",
   address: {
-    line1: "12300 NW 7th Avenue",
-    line2: "North Miami, FL 33168",
-    full: "12300 NW 7th Avenue, North Miami, FL 33168",
+    line1: "14124 NW 27th Ave",
+    line2: "Opa-locka, FL 33054",
+    full: "14124 NW 27th Ave, Opa-locka, FL 33054",
   },
 };
 

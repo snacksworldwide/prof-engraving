@@ -6,7 +6,7 @@ import { business } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Contact ${business.name} in North Miami, FL — call ${business.phone} for prices and availability.`,
+  description: `Contact ${business.name} in Opa-locka, FL — call ${business.phone} for prices and availability.`,
 };
 
 export default function ContactPage() {

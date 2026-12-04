@@ -117,7 +117,7 @@ export default async function CategoryPage({
               </h3>
               <p className="text-sm text-muted-foreground">
                 Pricing depends on size, material, and engraving &mdash; call
-                now for prices and availability, or stop by our North Miami
+                now for prices and availability, or stop by our Opa-locka
                 showroom.
               </p>
               <Button asChild className="w-full">

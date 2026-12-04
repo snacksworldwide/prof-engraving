@@ -7,7 +7,7 @@ import { categoryIcons } from "@/lib/category-icons";
 export const metadata: Metadata = {
   title: "Showroom",
   description:
-    "Visit our North Miami showroom to see trophies, plaques, medals, and engraved awards in person.",
+    "Visit our Opa-locka showroom to see trophies, plaques, medals, and engraved awards in person.",
 };
 
 export default function ShowroomPage() {
@@ -19,7 +19,7 @@ export default function ShowroomPage() {
             Our Showroom
           </h1>
           <p className="mt-3 max-w-2xl text-primary-foreground/80">
-            Stop by our North Miami location to see samples of every award
+            Stop by our Opa-locka location to see samples of every award
             we make &mdash; trophies, plaques, medals, crystal, and more
             &mdash; and talk through your order in person.
           </p>
