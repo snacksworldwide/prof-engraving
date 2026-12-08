@@ -50,7 +50,7 @@ export default function Home() {
       {/* Reviews + Products */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="grid gap-12 lg:grid-cols-2">
-          <ScrollReveal>
+          <ScrollReveal className="min-w-0">
             <span className="text-sm font-semibold uppercase tracking-wide text-accent">
               What Our Customers Say
             </span>
@@ -59,7 +59,7 @@ export default function Home() {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal delay={100}>
+          <ScrollReveal delay={100} className="min-w-0">
             <span className="text-sm font-semibold uppercase tracking-wide text-accent">
               Browse Our Awards
             </span>
