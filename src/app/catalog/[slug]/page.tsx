@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { RelatedCategoriesCarousel } from "@/components/related-categories-carousel";
+import { TrophyViewer3D } from "@/components/trophy-viewer-3d";
 import { business, categories, categoryTags } from "@/lib/site-data";
 import { categoryIcons } from "@/lib/category-icons";
 
@@ -78,6 +79,19 @@ export default async function CategoryPage({
           </div>
         </div>
       </section>
+
+      {category.slug === "trophies" && (
+        <section className="mx-auto max-w-6xl px-4 pt-14 sm:px-6">
+          <h2 className="font-heading mb-4 text-xl font-bold text-primary">
+            See It In 3D
+          </h2>
+          <TrophyViewer3D />
+          <p className="mt-3 text-xs text-muted-foreground">
+            Sample model shown for scale &amp; style &mdash; your piece is
+            custom-built to your event.
+          </p>
+        </section>
+      )}
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
